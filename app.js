@@ -126,3 +126,36 @@ fetch("/api/health")
   .catch(error => console.error(error));
 
 loadDiscord();
+
+const spotifyButton = document.getElementById("spotify-load");
+
+spotifyButton.addEventListener("click", () => {
+  const input = document.getElementById("spotify-link");
+  const result = document.getElementById("spotify-result");
+
+  const link = input.value.trim();
+
+  const match = link.match(
+    /^https:\/\/open\.spotify\.com\/playlist\/([a-zA-Z0-9]+)(?:\?.*)?$/
+  );
+
+  if (!match) {
+    result.textContent = "Please enter a valid Spotify playlist link.";
+    return;
+  }
+
+  const playlistId = match[1];
+
+  const iframe = document.createElement("iframe");
+
+  iframe.src = `https://open.spotify.com/embed/playlist/${playlistId}?theme=0`;
+  iframe.width = "100%";
+  iframe.height = "380";
+  iframe.style.border = "0";
+  iframe.style.borderRadius = "12px";
+  iframe.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+  iframe.loading = "lazy";
+  iframe.title = "Spotify Playlist";
+
+  result.replaceChildren(iframe);
+});
