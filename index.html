@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b16">
+  <title>TOHAN WEB — Presence Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="ambient a1"></div><div class="ambient a2"></div>
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">T</span><span>TOHAN<span class="muted"> WEB</span><small>PRESENCE STUDIO</small></span></a>
+    <div class="nav-label">WORKSPACE</div>
+    <button class="nav active" data-tab="overview"><span>⌂</span> Overview</button>
+    <button class="nav" data-tab="spotify"><span>♫</span> Spotify Activity</button>
+    <button class="nav" data-tab="gaming"><span>◈</span> Gaming Presence</button>
+    <button class="nav" data-tab="builder"><span>⌘</span> Activity Builder</button>
+    <div class="sidebar-bottom"><div class="avatar">T</div><div><b>Guest Workspace</b><small>Connect Discord to begin</small></div><span class="online-dot"></span></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><span class="eyebrow">CONTROL CENTER</span><h1 id="page-title">Overview</h1></div><div class="top-actions"><span class="status-pill"><i></i> Systems ready</span><button class="discord-btn" id="connect">Connect Discord</button></div></header>
+    <section class="welcome"><div><span class="eyebrow purple">YOUR PRESENCE, YOUR STYLE</span><h2>Make your activity<br><em>stand out.</em></h2><p>Manage your activity previews and build a presence that feels like you.</p><button class="primary" data-go="builder">Open Activity Builder <b>↗</b></button></div><div class="orb"><div class="orb-inner">T<span>W</span></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div></div></section>
+    <section class="stats"><article class="stat"><span>DISCORD CONNECTION</span><strong id="discord-state">Not connected</strong><small>Official OAuth2 connection</small></article><article class="stat"><span>SPOTIFY</span><strong id="spotify-state">Not connected</strong><small>Listening activity integration</small></article><article class="stat"><span>GAMING</span><strong>Preview ready</strong><small>Rich Presence builder</small></article></section>
+    <section class="section-head"><div><span class="eyebrow">YOUR MODULES</span><h2>Activity Studio</h2></div><span class="subtle">Choose a module to explore</span></section>
+    <section class="modules">
+      <article class="module spotify-card" id="spotify"><div class="module-top"><span class="module-icon green">♫</span><span class="tag">INTEGRATION</span></div><h3>Spotify Activity</h3><p>Preview your currently-playing track, artist and album artwork.</p><div class="music-preview"><div class="cover">♫</div><div><b>Track preview</b><small>Artist name · Album</small><div class="progress"><i></i></div></div><span class="play">▶</span></div><button class="outline" data-go="spotify">Open Spotify Studio <b>→</b></button></article>
+      <article class="module gaming-card" id="gaming"><div class="module-top"><span class="module-icon violet">◈</span><span class="tag">RICH PRESENCE</span></div><h3>Gaming Presence</h3><p>Create and preview game activity cards with details and artwork.</p><div class="game-preview"><div class="game-art">GAME<br>ART</div><div><b>Your Game</b><small>Playing · Details preview</small><small class="dim">Elapsed time preview</small></div></div><button class="outline" data-go="gaming">Open Gaming Studio <b>→</b></button></article>
+      <article class="module builder-card" id="builder"><div class="module-top"><span class="module-icon blue">⌘</span><span class="tag">CREATOR</span></div><h3>Activity Builder</h3><p>Design a custom activity preview using your own title and details.</p><label>ACTIVITY NAME<input id="activity-name" placeholder="e.g. Creating something new"></label><label>DETAILS<input id="activity-details" placeholder="Add a short description"></label><button class="primary full" id="preview-btn">Update Preview <b>↗</b></button><div class="preview-result" id="preview-result">Your activity preview will appear here.</div></article>
+    </section>
+    <footer>TOHAN WEB <span>•</span> Presence Studio <span class="foot-right">A community project · v1.0</span></footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
