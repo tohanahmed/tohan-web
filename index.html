@@ -5,267 +5,188 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090b16">
-
   <title>TOHAN WEB — Presence Studio</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="/style.css">
 </head>
-
 <body>
-
   <div class="ambient a1"></div>
   <div class="ambient a2"></div>
 
   <aside class="sidebar">
-
     <a class="brand" href="#">
       <span class="brand-mark">T</span>
-      <span>
-        TOHAN<span class="muted"> WEB</span>
-        <small>PRESENCE STUDIO</small>
-      </span>
+      <span>TOHAN<span class="muted"> WEB</span><small>PRESENCE STUDIO</small></span>
     </a>
 
     <div class="nav-label">WORKSPACE</div>
-
-    <button class="nav active" data-tab="overview">
-      <span>⌂</span> Overview
-    </button>
-
-    <button class="nav" data-tab="spotify">
-      <span>♫</span> Spotify Activity
-    </button>
-
-    <button class="nav" data-tab="gaming">
-      <span>◈</span> Gaming Presence
-    </button>
-
-    <button class="nav" data-tab="builder">
-      <span>⌘</span> Activity Builder
-    </button>
+    <button class="nav active" data-tab="overview">⌂ Overview</button>
+    <button class="nav" data-tab="gaming">◈ Game RPC</button>
+    <button class="nav" data-tab="spotify">♫ Spotify Player</button>
+    <button class="nav" data-tab="builder">⌘ Custom RPC</button>
+    <button class="nav" data-tab="profile">◉ Profile Control</button>
 
     <div class="sidebar-bottom">
       <div class="avatar">T</div>
-      <div>
-        <b>TOHAN WEB</b>
-        <small>Presence Studio</small>
-      </div>
+      <div><b>TOHAN WEB</b><small>Presence Studio</small></div>
       <span class="online-dot"></span>
     </div>
-
   </aside>
 
   <main class="main">
-
     <header class="topbar">
-
       <div>
         <span class="eyebrow">CONTROL CENTER</span>
         <h1 id="page-title">Overview</h1>
       </div>
-
       <div class="top-actions">
-        <span class="status-pill">
-          <i></i> Systems ready
-        </span>
-
-        <button class="discord-btn" id="connect">
-          Connect Discord
-        </button>
+        <span class="status-pill"><i></i> Systems ready</span>
+        <button class="discord-btn" id="connect">Connect Discord</button>
       </div>
-
     </header>
 
-    <section class="welcome">
+    <section id="overview" class="page-section">
+      <section class="welcome">
+        <div>
+          <span class="eyebrow purple">YOUR PRESENCE, YOUR STYLE</span>
+          <h2>Make your activity<br><em>stand out.</em></h2>
+          <p>Build and preview your custom Discord activity in one studio.</p>
+          <button class="primary" data-go="builder">Open RPC Builder ↗</button>
+        </div>
+        <div class="orb"><div class="orb-inner">T<span>W</span></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div></div>
+      </section>
 
-      <div>
-        <span class="eyebrow purple">
-          YOUR PRESENCE, YOUR STYLE
-        </span>
+      <section class="stats">
+        <article class="stat"><span>DISCORD CONNECTION</span><strong id="discord-state">Not connected</strong><small>Official OAuth2 profile connection</small></article>
+        <article class="stat"><span>SPOTIFY PLAYER</span><strong id="spotify-state">Ready</strong><small>Spotify embed player</small></article>
+        <article class="stat"><span>RPC BUILDER</span><strong id="rpc-state">Preview ready</strong><small>Local activity preview</small></article>
+      </section>
 
-        <h2>
-          Make your activity<br>
-          <em>stand out.</em>
-        </h2>
+      <section class="section-head">
+        <div><span class="eyebrow">YOUR WORKSPACE</span><h2>Activity Studio</h2></div>
+        <span class="subtle">Select a module</span>
+      </section>
 
-        <p>
-          Manage your activity previews and build a presence that feels like you.
-        </p>
-
-        <button class="primary" data-go="builder">
-          Open Activity Builder <b>↗</b>
-        </button>
-      </div>
-
-      <div class="orb">
-        <div class="orb-inner">T<span>W</span></div>
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-      </div>
-
+      <section class="modules">
+        <article class="module">
+          <div class="module-top"><span class="module-icon violet">◈</span><span class="tag">GAME RPC</span></div>
+          <h3>Gaming Presence</h3><p>Choose a platform and create a game activity preview.</p>
+          <button class="outline" data-go="gaming">Open Gaming Studio →</button>
+        </article>
+        <article class="module">
+          <div class="module-top"><span class="module-icon green">♫</span><span class="tag">SPOTIFY</span></div>
+          <h3>Spotify Player</h3><p>Load your playlist using an official Spotify embed.</p>
+          <button class="outline" data-go="spotify">Open Spotify →</button>
+        </article>
+        <article class="module">
+          <div class="module-top"><span class="module-icon blue">⌘</span><span class="tag">CUSTOM RPC</span></div>
+          <h3>Activity Builder</h3><p>Design your own activity card preview.</p>
+          <button class="outline" data-go="builder">Open Builder →</button>
+        </article>
+      </section>
     </section>
 
-    <section class="stats">
-
-      <article class="stat">
-        <span>DISCORD CONNECTION</span>
-        <strong id="discord-state">Not connected</strong>
-        <small>Official OAuth2 connection</small>
-      </article>
-
-      <article class="stat">
-        <span>SPOTIFY PLAYLIST</span>
-        <strong id="spotify-state">Ready</strong>
-        <small>Playlist link integration</small>
-      </article>
-
-      <article class="stat">
-        <span>GAMING</span>
-        <strong>Preview ready</strong>
-        <small>Rich Presence builder</small>
-      </article>
-
-    </section>
-
-    <section class="section-head">
-
-      <div>
-        <span class="eyebrow">YOUR MODULES</span>
-        <h2>Activity Studio</h2>
-      </div>
-
-      <span class="subtle">Choose a module to explore</span>
-
-    </section>
-
-    <section class="modules">
-
-      <!-- SPOTIFY PLAYLIST -->
-
-      <article class="module spotify-card" id="spotify">
-
-        <div class="module-top">
-          <span class="module-icon green">♫</span>
-          <span class="tag">SPOTIFY PLAYLIST</span>
-        </div>
-
-        <h3>Spotify Activity</h3>
-
-        <p>
-          Paste your Spotify playlist link and play it directly through the embedded Spotify player.
-        </p>
-
-        <label>
-          SPOTIFY PLAYLIST LINK
-
-          <input
-            id="spotify-link"
-            type="url"
-            placeholder="https://open.spotify.com/playlist/..."
-          >
-        </label>
-
-        <button class="primary full" id="spotify-load">
-          Load Playlist <b>↗</b>
-        </button>
-
-        <div id="spotify-result" style="margin-top:20px;">
-          Your Spotify playlist will appear here.
-        </div>
-
-      </article>
-
-      <!-- GAMING -->
-
-      <article class="module gaming-card" id="gaming">
-
-        <div class="module-top">
-          <span class="module-icon violet">◈</span>
-          <span class="tag">RICH PRESENCE</span>
-        </div>
-
-        <h3>Gaming Presence</h3>
-
-        <p>
-          Create and preview game activity cards with details and artwork.
-        </p>
-
-        <div class="game-preview">
-
-          <div class="game-art">
-            GAME<br>ART
+    <section id="gaming" class="page-section hidden">
+      <div class="section-head"><div><span class="eyebrow">GAME CONFIGURATION</span><h2>Gaming Presence</h2></div></div>
+      <div class="modules">
+        <article class="module">
+          <h3>Platform / Launcher</h3>
+          <p>Select a platform for your preview.</p>
+          <label>SEARCH PLATFORM<input id="platform-search" placeholder="Search platforms..."></label>
+          <label>PLATFORM
+            <select id="platform">
+              <option>Desktop</option><option>Rockstar Games</option><option>PlayStation 5</option><option>PlayStation 4</option><option>PlayStation 3</option><option>PlayStation Vita</option><option>Xbox Series X|S</option><option>Xbox One</option><option>Xbox 360</option><option>Nintendo Switch</option><option>Nintendo Wii U</option><option>Steam</option><option>Epic Games</option><option>Battle.net</option><option>Riot Games</option><option>EA App</option><option>Ubisoft Connect</option><option>Minecraft Launcher</option>
+            </select>
+          </label>
+          <label>GAME NAME<input id="game-name" value="Grand Theft Auto VI" placeholder="Enter game name"></label>
+          <label>GAME IMAGE URL<input id="game-image" placeholder="https://..."></label>
+          <label>DETAILS<input id="game-details" placeholder="Exploring the world"></label>
+          <button class="primary full" id="game-preview-btn">Update Game Preview ↗</button>
+          <button class="outline full" id="game-reset">Reset Timer</button>
+        </article>
+        <article class="module">
+          <span class="tag">LIVE LOCAL PREVIEW</span>
+          <div class="game-preview">
+            <div class="game-art" id="game-art">GAME<br>ART</div>
+            <div><b id="game-preview-name">Grand Theft Auto VI</b><small id="game-preview-platform">Playing · Desktop</small><small id="game-preview-details">Exploring the world</small><small id="game-elapsed">00:00 elapsed</small></div>
           </div>
-
-          <div>
-            <b>Your Game</b>
-            <small>Playing · Details preview</small>
-            <small class="dim">Elapsed time preview</small>
-          </div>
-
-        </div>
-
-        <button class="outline" data-go="gaming">
-          Open Gaming Studio <b>→</b>
-        </button>
-
-      </article>
-
-      <!-- ACTIVITY BUILDER -->
-
-      <article class="module builder-card" id="builder">
-
-        <div class="module-top">
-          <span class="module-icon blue">⌘</span>
-          <span class="tag">CREATOR</span>
-        </div>
-
-        <h3>Activity Builder</h3>
-
-        <p>
-          Design a custom activity preview using your own title and details.
-        </p>
-
-        <label>
-          ACTIVITY NAME
-          <input
-            id="activity-name"
-            placeholder="e.g. Creating something new"
-          >
-        </label>
-
-        <label>
-          DETAILS
-          <input
-            id="activity-details"
-            placeholder="Add a short description"
-          >
-        </label>
-
-        <button class="primary full" id="preview-btn">
-          Update Preview <b>↗</b>
-        </button>
-
-        <div class="preview-result" id="preview-result">
-          Your activity preview will appear here.
-        </div>
-
-      </article>
-
+          <p class="subtle">This is a local preview, not a live Discord status.</p>
+        </article>
+      </div>
     </section>
 
-    <footer>
-      TOHAN WEB
-      <span>•</span>
-      Presence Studio
-      <span class="foot-right">A community project · v1.0</span>
-    </footer>
+    <section id="spotify" class="page-section hidden">
+      <div class="section-head"><div><span class="eyebrow">MUSIC WORKSPACE</span><h2>Spotify Player</h2></div></div>
+      <div class="modules">
+        <article class="module">
+          <h3>Playlist URL Player</h3>
+          <p>Paste a Spotify playlist, album, or track link.</p>
+          <label>SPOTIFY URL<input id="spotify-link" type="url" placeholder="https://open.spotify.com/playlist/..."></label>
+          <button class="primary full" id="spotify-load">Load Spotify ↗</button>
+          <label>SEARCH SPOTIFY<input id="spotify-search" placeholder="Search a song or artist"></label>
+          <button class="outline full" id="spotify-search-btn">Search on Spotify</button>
+          <p id="spotify-message" class="subtle">Use Spotify's official player to listen.</p>
+        </article>
+        <article class="module">
+          <h3>Music Player</h3>
+          <div id="spotify-result">Your Spotify player will appear here.</div>
+        </article>
+      </div>
+    </section>
 
+    <section id="builder" class="page-section hidden">
+      <div class="section-head"><div><span class="eyebrow">CUSTOM ACTIVITY</span><h2>Rich Presence Builder</h2></div></div>
+      <div class="modules">
+        <article class="module">
+          <label>ACTIVITY TYPE
+            <select id="activity-type"><option>Playing</option><option>Streaming</option><option>Listening to</option><option>Watching</option><option>Competing in</option></select>
+          </label>
+          <label>ACTIVITY NAME / TITLE<input id="activity-name" placeholder="My Custom Activity"></label>
+          <label>DETAILS — LINE 1<input id="activity-details" placeholder="What are you doing?"></label>
+          <label>STATE — LINE 2<input id="activity-state" placeholder="Add a second line"></label>
+          <label>LARGE IMAGE URL<input id="large-image" placeholder="https://..."></label>
+          <label>LARGE IMAGE HOVER TEXT<input id="large-hover" placeholder="Image description"></label>
+          <label>SMALL IMAGE URL<input id="small-image" placeholder="https://..."></label>
+          <label>SMALL IMAGE HOVER TEXT<input id="small-hover" placeholder="Badge description"></label>
+          <label>BUTTON 1 LABEL<input id="button-one" placeholder="Visit Website"></label>
+          <label>BUTTON 1 URL<input id="button-one-url" placeholder="https://..."></label>
+          <label>BUTTON 2 LABEL<input id="button-two" placeholder="Join Community"></label>
+          <label>BUTTON 2 URL<input id="button-two-url" placeholder="https://..."></label>
+          <label>APPLICATION ID (OPTIONAL)<input id="application-id" placeholder="Application ID"></label>
+          <button class="primary full" id="preview-btn">Update Preview ↗</button>
+          <button class="outline full" id="rpc-reset">Reset Elapsed Timer</button>
+        </article>
+        <article class="module">
+          <span class="tag">ACTIVITY PREVIEW</span>
+          <div class="game-preview">
+            <div class="game-art" id="rpc-art">TW</div>
+            <div><small id="rpc-type">Playing</small><b id="preview-title">My Custom Activity</b><small id="preview-details">Activity details</small><small id="preview-state">State preview</small><small id="rpc-elapsed">00:00 elapsed</small></div>
+          </div>
+          <div id="rpc-buttons"></div>
+          <p class="subtle">Preview only. Applying actual Discord Rich Presence requires a supported official integration.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="profile" class="page-section hidden">
+      <div class="section-head"><div><span class="eyebrow">PROFILE DISPLAY</span><h2>Profile Control</h2></div></div>
+      <article class="module">
+        <h3>Status Preview</h3>
+        <p>Choose a status to preview the label in this dashboard.</p>
+        <label>STATUS
+          <select id="profile-status"><option>Online</option><option>Idle</option><option>Do Not Disturb</option><option>Invisible</option></select>
+        </label>
+        <label>DEVICE PREVIEW
+          <select id="profile-device"><option>Desktop</option><option>Mobile</option><option>VR</option></select>
+        </label>
+        <strong id="profile-preview">Online · Desktop</strong>
+        <p class="subtle">This does not change your actual Discord account status.</p>
+      </article>
+    </section>
+
+    <footer>TOHAN WEB <span>•</span> Presence Studio <span class="foot-right">A community project · v2.0</span></footer>
   </main>
-
   <script src="/app.js"></script>
-
 </body>
 </html>
